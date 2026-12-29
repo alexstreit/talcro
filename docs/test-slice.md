@@ -5,6 +5,10 @@ deciding each year whether to pay, hide or defy interesting, against computer
 lords?* It is a throwaway prototype for learning, not the start of the real
 game. All numbers are starting guesses.
 
+**Status:** built, in [../prototype](../prototype). This document describes
+the rules as built. Section 12 lists what changed from the first draft of
+these rules and why, and section 13 gives the first auto-play results.
+
 See [design.md](design.md) for the full design this is cut from.
 
 ---
@@ -45,10 +49,10 @@ only. Logistics needs its own slice later.
 
 | Strength | State | Tribute demanded | Decay per year | Lords punished per year | Parts granted |
 |---|---|---|---|---|---|
-| 100–80 | Ordered | 20% of production | 2 | all | standing ÷ 3 |
-| 79–60 | Strained | 30% | 3 | all | standing ÷ 3 |
-| 59–40 | Blind | 40% | 4 | 2 | standing ÷ 3 |
-| 39–20 | Overstretched | 55% | 5 | 1 | standing ÷ 6 |
+| 100–80 | Ordered | 20% of production | 2 | all | standing ÷ 2 |
+| 79–60 | Strained | 30% | 3 | all | standing ÷ 2 |
+| 59–40 | Blind | 40% | 4 | 2 | standing ÷ 2 |
+| 39–20 | Overstretched | 55% | 5 | 1 | standing ÷ 4 |
 | 19–1 | Failing | 55% | 6 | 1 | none |
 | 0 | Collapsed | none | – | none | none |
 
@@ -74,13 +78,16 @@ Each lord chooses:
 - **Relics:** how many to declare and how many to hide. Hidden relics are
   not counted for recall and cannot fight that year.
 - **Recall:** yield the relics demanded, or refuse.
-- **Council:** commit 0 to 3 pushes, each costing 5 goods, either to support
-  the empire or to undermine it. Each push moves strength by 1.
+- **Council:** commit 0 to 3 pushes, each costing 3 goods, either to support
+  the empire or to undermine it. Each push moves strength by 1. Together the
+  lords can undo at most half the year's decay, or at most double it.
 - **Build:** ordinary ships at 10 goods each.
-- **Research:** pay 15 goods to gain one level (at most one a year).
+- **Research:** pay 15 goods for the first level, and 10 more for each level
+  after (15, 25, 35, 45). At most one paid level a year.
 - **Relic work:** cannibalise a relic for 3 parts, or dismantle one for a
   research level.
 - **Dealings:** propose a pact to another lord, or denounce one (section 6).
+- **Attack:** when war is allowed, attack one other lord (section 7).
 
 ### Step 3 — Resolution
 1. Tribute is collected. Each lord who paid less than half the demand
@@ -94,11 +101,13 @@ From the Overstretched state onward, a lord may attack one world of another
 lord (section 7).
 
 ### Step 5 — Upkeep
-- Each ordinary ship costs 1 good.
+- Each ordinary ship costs 2 goods. Ships that cannot be paid for are
+  scrapped.
 - Each relic needs 1 part. A relic without one has a 50% chance of breaking
   down for good.
-- Standing changes: +1 for paying in full, −1 for paying less, −2 for paying
-  under half, +2 for yielding a recalled relic.
+- Standing changes: +1 for paying in full (but tribute alone raises standing
+  no higher than 7), −1 for paying less, −2 for paying under half, +2 for
+  yielding to a recall.
 
 ## 5. Audits and punishment
 
@@ -112,24 +121,25 @@ concealment a lord is engaged in that year:
 | Research (in a year a level is gained) | 50% | 40% | 25% | 10% | 0% |
 
 **Caught concealing:** the hidden thing is confiscated (the relics, twice the
-unpaid tribute, or one research level), standing falls by 3, and the offence
-is announced to all lords.
+unpaid tribute, or one research level), standing falls by 3 for each thing
+found, and the offence is announced to all lords.
 
 **Defiance** is paying under half the demand, or refusing a recall. The
-empire sends a punitive fleet of strength equal to imperial strength ÷ 4.
+empire sends a punitive fleet of strength equal to half of imperial strength.
 
 - The empire can punish only as many lords a year as the table in section 3
   allows. If more defy, it chooses the lords with the weakest fleets.
 - If the fleet wins, the lord loses one world for good and half their ships.
-- If the lord wins, imperial strength falls by 5 and the lord is independent:
-  no more tribute, no more parts, and standing drops to 0.
+  A lord down to their last world keeps it and loses their stores instead.
+- If the lord wins, imperial strength falls by 3 and the lord is independent:
+  no more tribute, no more parts, no imperial protection.
 - A defier the empire could not reach that year is not punished, but remains
   liable in later years.
 
 ## 6. Pacts and denunciation
 
-- **Pact.** A lord may privately propose to another that they both defy in a
-  named year. The other accepts or refuses. Nothing enforces a pact.
+- **Pact.** A lord may privately propose to another that they both defy this
+  year. The other accepts or refuses. Nothing enforces a pact.
 - **Denunciation.** A lord may denounce another. The denounced lord is
   audited that year at double the usual chance. If something is found the
   denouncer gains 2 standing; if not, the denouncer loses 1.
@@ -142,19 +152,23 @@ or denounce their partner.
 Used for punitive fleets and for war between lords.
 
 - Fleet strength = relics × 5 + ordinary ships × (1 + 0.25 × research level).
-- A defended world adds 3 to its defender.
+- A defender adds 6 for their worlds' own defences. While the empire stands,
+  a defender with standing 6 or more also adds a quarter of imperial
+  strength: the empire helps those in its favour.
 - Each side's strength is multiplied by a random factor from 0.8 to 1.2. The
   higher total wins.
 - The loser loses half the ships committed, the winner a quarter, spread
   across relics and ordinary ships in proportion.
-- In a war between lords, a winning attacker takes the world.
+- In a war between lords, a winning attacker takes a world. A captured world
+  yields half its output. A lord's last world cannot be taken, so no lord is
+  eliminated.
 
 ## 8. Collapse and the end
 
 When strength reaches 0:
 
-- **The Mandate.** The lord with the highest standing, if it is 6 or more
-  and they are not independent, inherits the sector fleet: 3 relics and 6
+- **The Mandate.** The lord with the highest standing, if it is 8 or more
+  and they are not independent, inherits the sector fleet: 2 relics and 4
   parts.
 - Tribute, parts, audits and punishment end. War is unrestricted.
 - The game runs **8 more years**, then ends.
@@ -231,3 +245,53 @@ few thousand auto-played ones.
 - *Defying is a pure calculation:* widen the combat random factor, or hide
   part of the punitive fleet's strength.
 - *The computer lords are opaque:* add more public signals to the chronicle.
+
+## 12. What changed while building
+
+The first draft of these rules did not survive auto-play. The changes:
+
+| Change | Why |
+|---|---|
+| Punitive fleet is half of imperial strength, not a quarter. | Every lord could beat it by year 7. |
+| Ordinary ships cost 2 a year in upkeep, not 1. | Fleets grew until relics and the punitive fleet stopped mattering. |
+| Parts granted are standing ÷ 2, not ÷ 3. | Everyone's relics broke down by year 3 whatever they did. |
+| Tribute alone raises standing only to 7; the Mandate needs 8. | Every lord reached full standing in five years just by paying. The Mandate now requires yielding relics or informing. |
+| The empire helps defend lords of standing 6 or more. | Loyal lords were simply prey once war was unpoliced. |
+| The Mandate is 2 relics and 4 parts, down from 3 and 6. | Loyal lords won half of all games. |
+| Research costs more per level. | Every lord reached full research within four years of starting, which erased the head start. |
+| A beaten punitive fleet costs the empire 3 strength, not 5; the council's total effect is capped. | The empire collapsed as early as year 8, or was propped up to year 70. |
+| Captured worlds yield half, and a lord's last world cannot be taken. | One lord regularly ended holding all twelve worlds. |
+| Pacts are for the current year only. | Simpler to play and to build. |
+
+## 13. First results
+
+From 3,000 auto-played games with four computer lords of random temperament.
+A fair share of wins is 25% per seat.
+
+| | Courtier | Weathervane | Schemer |
+|---|---|---|---|
+| Wins | 29% | 23% | 23% |
+| Becomes independent | 0% | nearly always | nearly always |
+| Holds the Mandate | 59% | – | – |
+
+- **Collapse year** ranges from 12 to 30, with a median of 21. A full game
+  is about 28 years.
+- **Relics are spent.** Of the 12 the lords start with, about 3 are yielded
+  to recalls, 3 break down, 3 are lost in battle, 1 is confiscated, and 1.5
+  are cannibalised or dismantled. About 1.5 survive.
+- **Pacts are rare:** under one a game between computer lords, and broken
+  more often than kept.
+- **Defiance almost always succeeds** when a computer lord tries it (2.7 wins
+  a game against 0.1 losses), because computer lords wait until the odds are
+  safe.
+- **About four battles** between lords per game. Roughly 40% of games are
+  decided by the fleet-strength tie-break.
+
+What these numbers cannot show is whether the game is interesting to play.
+Things to watch for when playing:
+
+- The first five years may still offer little to decide.
+- Computer lords of the same temperament behave almost identically in the
+  same position.
+- The years after the collapse are often static, since defence is favoured.
+- Defiance may be a calculation with a known answer and not a gamble.
